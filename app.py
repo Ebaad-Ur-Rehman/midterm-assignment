@@ -93,7 +93,12 @@ def chat(message, history, state, use_rewrite, use_rerank, selected):
             answer += piece
             history[-1]["content"] = answer
             yield history, "", passages
-        history[-1]["content"] = answer + SOURCES_MARK + rag.format_sources(hits)
+        # history[-1]["content"] = answer + SOURCES_MARK + rag.format_sources(hits)
+        text = answer.lower().replace("’", "'")
+        if "couldn't find" in text or "could not find" in text:
+            history[-1]["content"] = answer          # refusal: no Sources footer
+        else:
+            history[-1]["content"] = answer + SOURCES_MARK + rag.format_sources(hits)
         yield history, "", passages
     except Exception as exc:
         history[-1]["content"] = f"⚠️ Something went wrong: {exc}"
