@@ -1,0 +1,6 @@
+gradio>=5.0
+groq>=0.30
+google-genai>=1.0
+pinecone>=6.0
+pypdf>=5.0
+python-dotenv>=1.0
